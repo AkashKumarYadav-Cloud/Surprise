@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Greeting Card</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            padding: 20px;
+        }
+
+        /* Card Container */
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+            position: relative;
+            min-height: 300px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        /* Page transitions */
+        .page {
+            width: 100%;
+            transition: all 0.4s ease-in-out;
+            display: none;
+            opacity: 0;
+            transform: translateX(50px);
+        }
+
+        .page.active {
+            display: block;
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        h2 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 24px;
+        }
+
+        p {
+            color: #666;
+            margin-bottom: 25px;
+            font-size: 16px;
+        }
+
+        /* Buttons */
+        .btn {
+            background: #075e54;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 16px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: background 0.3s;
+            width: 80%;
+            margin: 8px 0;
+            font-weight: 600;
+        }
+
+        .btn:hover {
+            background: #128c7e;
+        }
+
+        /* Flavor specific button colors for look and feel */
+        .btn-chocolate { background: #7B3F00; }
+        .btn-chocolate:hover { background: #5C2E00; }
+        
+        .btn-vanilla { background: #F3E5AB; color: #333; }
+        .btn-vanilla:hover { background: #E5D39B; }
+        
+        .btn-butterscotch { background: #E09540; }
+        .btn-butterscotch:hover { background: #C67D28; }
+
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        
+        <!-- PAGE 1: Welcome/Trigger Page -->
+        <div id="page1" class="page active">
+            <h2>Hey there! ✨</h2>
+            <p>I have a quick question for you. Tap below to check it out!</p>
+            <button class="btn" onclick="nextPage()">View Flavours 🍦</button>
+        </div>
+
+        <!-- PAGE 2: The Options Page -->
+        <div id="page2" class="page">
+            <h2>Pick your favorite!</h2>
+            <p>Which flavor do you prefer right now?</p>
+            <button class="btn btn-chocolate" onclick="sendResponse('Chocolate')"> Chocolate</button>
+            <button class="btn btn-vanilla" onclick="sendResponse('Vanilla')"> Vanilla</button>
+            <button class="btn btn-butterscotch" onclick="sendResponse('Butterscotch')"> Butterscotch</button>
+        </div>
+
+    </div>
+
+    <script>
+        // Replace this with your actual WhatsApp phone number (include country code, omit '+' or '00')
+        // Example: 919876543210 (91 is country code for India)
+        const YOUR_WHATSAPP_NUMBER = "917985829069"; 
+
+        function nextPage() {
+            const p1 = document.getElementById('page1');
+            const p2 = document.getElementById('page2');
+            
+            // Hide page 1
+            p1.classList.remove('active');
+            setTimeout(() => {
+                p1.style.display = 'none';
+                
+                // Show page 2
+                p2.style.display = 'block';
+                setTimeout(() => {
+                    p2.classList.add('active');
+                }, 50);
+            }, 400);
+        }
+
+        function sendResponse(flavor) {
+            // Craft the message template
+            const message = `Hey! I opened your card and I choose: *${flavor}*! Base flavor selected.`;
+            
+            // Encode the text to be URL friendly
+            const encodedMessage = encodeURIComponent(message);
+            
+            // Create WhatsApp deep link
+            const whatsappUrl = `https://wa.me/${YOUR_WHATSAPP_NUMBER}?text=${encodedMessage}`;
+            
+            // Redirect the user to WhatsApp
+            window.location.href = whatsappUrl;
+        }
+    </script>
+</body>
+</html>
